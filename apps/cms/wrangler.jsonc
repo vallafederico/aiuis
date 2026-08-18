@@ -13,7 +13,7 @@
       "binding": "DB",
       "database_name": "aiuis-cms-db",
       "database_id": "f8882adb-7cc5-4cdf-87cd-114a154baee9",
-      "migrations_dir": "migrations"
+      "migrations_dir": "node_modules/@agentcms/cms/migrations"
     }
   ],
   "r2_buckets": [
@@ -45,7 +45,8 @@
     ]
   },
   "vars": {
-    "ENVIRONMENT": "production"
+    "ENVIRONMENT": "production",
+    "CMS_NAME": "aiuis-cms"
   },
   "routes": [{ "pattern": "cms.aiu.is", "custom_domain": true }],
   "durable_objects": {

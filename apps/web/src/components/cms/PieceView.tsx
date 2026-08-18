@@ -1,18 +1,19 @@
+import type { HastRoot } from "@agentcms/client";
 import { Show } from "solid-js";
 import { createAsync, query } from "@solidjs/router";
 import { HttpStatusCode } from "@solidjs/start";
 import PageContent from "~/components/PageContent";
 import CmsMsdfBlock from "~/components/cms/CmsMsdfBlock";
 import { CmsBody, CmsForeword } from "~/components/cms/CmsBody";
-import { extractAside, type HastNode } from "~/components/cms/hast";
-import { cmsGet } from "~/lib/cms";
+import { extractAside } from "~/components/cms/hast";
+import { getCmsClient } from "~/lib/cms";
 import "./PieceView.css";
 
 type PieceResult =
   | {
       slug: string;
       section: string;
-      body_hast: HastNode | null;
+      body_hast: HastRoot | null;
       title: string;
     }
   | { unavailable: true }
@@ -22,12 +23,10 @@ export const getPiece = query(
   async (slug: string, expectedSection: string): Promise<PieceResult> => {
     "use server";
     try {
-      const data = await cmsGet<Record<string, unknown>>(`/api/v1/pieces/${slug}?format=json`);
-      const section = typeof data.section === "string" ? data.section : null;
-      if (!section || section !== expectedSection) return null;
-      const title = typeof data.title === "string" && data.title ? data.title : slug;
-      const body_hast = (data.body_hast as HastNode | undefined) ?? null;
-      return { slug, section, body_hast, title };
+      const data = await getCmsClient().getDoc("pieces", slug, { format: "json" });
+      if (!data.section || data.section !== expectedSection) return null;
+      const title = data.title || slug;
+      return { slug, section: data.section, body_hast: data.body_hast, title };
     } catch (e: unknown) {
       const status =
         e instanceof Error && "status" in e

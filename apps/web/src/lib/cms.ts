@@ -2,60 +2,47 @@
 // In dev, uses CMS_API_URL env var (defaults to http://localhost:8787).
 // In prod, uses the CMS Cloudflare service binding when available.
 
+import {
+  createCmsClient,
+  type CmsFetcher,
+  type CmsClient,
+} from "@agentcms/client";
 import { getRequestEvent } from "solid-js/web";
 
-interface Fetcher {
-  fetch(input: string | Request, init?: RequestInit): Promise<Response>;
-}
+export type {
+  CmsFetcher,
+  CmsClient,
+  CollectionDocItem,
+  CollectionListResponse,
+  DerivedDoc,
+  DocCardData,
+  DocFormat,
+  HastNode,
+  HastRoot,
+  SearchResponse,
+  TaxonomyResponse,
+  TaxonomyTerm,
+} from "@agentcms/client";
+export { createCmsClient, CmsClientError } from "@agentcms/client";
 
 const CMS_BASE =
   (typeof process !== "undefined" && process.env.CMS_API_URL) ||
   "http://localhost:8787";
 
-let _warnedHttpFallback = false;
-
-export function getCmsBinding(): Fetcher | undefined {
+export function getCmsBinding(): CmsFetcher | undefined {
   return getRequestEvent()?.nativeEvent?.context?._platform?.cloudflare?.env
-    ?.CMS as Fetcher | undefined;
+    ?.CMS as CmsFetcher | undefined;
 }
 
+/** Request-scoped typed CMS client (binding in prod, HTTP in dev). */
+export function getCmsClient(): CmsClient {
+  return createCmsClient({
+    binding: getCmsBinding(),
+    baseUrl: CMS_BASE,
+  });
+}
+
+/** Low-level passthrough; prefer `getCmsClient()` typed methods. */
 export async function cmsGet<T = unknown>(path: string): Promise<T> {
-  const binding = getCmsBinding();
-  let res: Response;
-  if (binding) {
-    try {
-      res = await binding.fetch("https://cms" + path);
-    } catch (cause) {
-      throw Object.assign(new Error(`CMS unreachable: ${path}`), {
-        status: 503,
-        cause,
-      });
-    }
-  } else {
-    if (!_warnedHttpFallback && typeof process !== "undefined" && process.env.NODE_ENV === "production") {
-      _warnedHttpFallback = true;
-      console.warn("[cms] CMS service binding not found — falling back to HTTP fetch in production");
-    }
-    const url = `${CMS_BASE}${path}`;
-    try {
-      res = await fetch(url);
-    } catch (cause) {
-      // network-level failure (CMS worker not running / unreachable)
-      throw Object.assign(new Error(`CMS unreachable: ${path}`), {
-        status: 503,
-        cause,
-      });
-    }
-  }
-  if (!res.ok) {
-    throw Object.assign(new Error(`CMS ${res.status}: ${path}`), {
-      status: res.status,
-    });
-  }
-  const ct = res.headers.get("content-type") ?? "";
-  if (ct.includes("application/json")) {
-    return res.json() as Promise<T>;
-  }
-  // html, markdown, and other text responses
-  return res.text() as Promise<T>;
+  return getCmsClient().request<T>(path);
 }

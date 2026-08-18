@@ -1,19 +1,13 @@
-// Minimal hast node types for the subset the CMS derive pipeline emits
-// (see apps/cms/src/derive/pipeline.ts) — root/element/text/comment only.
+import type { HastElement, HastNode, HastRoot } from "@agentcms/client";
 
-export type HastProperties = Record<string, string | number | boolean | string[] | undefined>;
-
-export type HastText = { type: "text"; value: string };
-export type HastComment = { type: "comment"; value: string };
-export type HastElement = {
-  type: "element";
-  tagName: string;
-  properties?: HastProperties;
-  children: HastNode[];
-};
-export type HastRoot = { type: "root"; children: HastNode[] };
-
-export type HastNode = HastRoot | HastElement | HastText | HastComment;
+export type {
+  HastComment,
+  HastElement,
+  HastNode,
+  HastProperties,
+  HastRoot,
+  HastText,
+} from "@agentcms/client";
 
 export function hastChildren(node: HastNode): HastNode[] {
   return "children" in node ? node.children : [];
