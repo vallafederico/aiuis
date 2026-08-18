@@ -231,6 +231,7 @@ packages:
 
   '@agentcms/client@file:../content-agent/packages/client':
     resolution: {directory: ../content-agent/packages/client, type: directory}
+    engines: {node: '>=22'}
 
   '@agentcms/cms@file:../content-agent/packages/cms':
     resolution: {directory: ../content-agent/packages/cms, type: directory}
