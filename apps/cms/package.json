@@ -3,24 +3,24 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "aiuis instance of @agentcms/cms",
+  "description": "aiuis instance of @content-software/cms",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
     "migrate:local": "wrangler d1 migrations apply aiuis-cms-db --local",
-    "seed": "tsx node_modules/@agentcms/cms/scripts/seed.ts",
-    "seed:pieces": "tsx node_modules/@agentcms/cms/scripts/seed-pieces.ts",
-    "migrate:notes": "tsx node_modules/@agentcms/cms/scripts/migrate-notes.ts",
-    "mint-token": "tsx node_modules/@agentcms/cms/scripts/mint-token.ts",
-    "bootstrap-admin": "tsx node_modules/@agentcms/cms/scripts/bootstrap-admin.ts",
-    "mirror": "tsx node_modules/@agentcms/cms/scripts/mirror-content.ts",
-    "mirror:watch": "tsx node_modules/@agentcms/cms/scripts/mirror-content.ts --watch",
-    "provision": "tsx node_modules/@agentcms/cms/scripts/provision.ts",
-    "mirror:remote": "tsx node_modules/@agentcms/cms/scripts/mirror-to-remote.ts"
+    "seed": "tsx node_modules/@content-software/cms/scripts/seed.ts",
+    "seed:pieces": "tsx node_modules/@content-software/cms/scripts/seed-pieces.ts",
+    "migrate:notes": "tsx node_modules/@content-software/cms/scripts/migrate-notes.ts",
+    "mint-token": "tsx node_modules/@content-software/cms/scripts/mint-token.ts",
+    "bootstrap-admin": "tsx node_modules/@content-software/cms/scripts/bootstrap-admin.ts",
+    "mirror": "tsx node_modules/@content-software/cms/scripts/mirror-content.ts",
+    "mirror:watch": "tsx node_modules/@content-software/cms/scripts/mirror-content.ts --watch",
+    "provision": "tsx node_modules/@content-software/cms/scripts/provision.ts",
+    "mirror:remote": "tsx node_modules/@content-software/cms/scripts/mirror-to-remote.ts"
   },
   "dependencies": {
-    "@agentcms/cms": "file:../../../content-agent/packages/cms"
+    "@content-software/cms": "file:../../../content-agent/packages/cms"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20260724.1",

@@ -12,7 +12,7 @@
     "preview": "wrangler dev"
   },
   "dependencies": {
-    "@agentcms/client": "file:../../../content-agent/packages/client",
+    "@content-software/client": "file:../../../content-agent/packages/client",
     "@crawl-me-maybe/sitemap": "^0.0.1",
     "@acme/router": "workspace:*",
     "@local/config": "workspace:*",

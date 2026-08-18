@@ -1,4 +1,4 @@
-import type { HastRoot } from "@agentcms/client";
+import type { HastRoot } from "@content-software/client";
 import { Show } from "solid-js";
 import { createAsync, query } from "@solidjs/router";
 import { HttpStatusCode } from "@solidjs/start";

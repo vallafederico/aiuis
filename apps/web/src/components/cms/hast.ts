@@ -1,4 +1,4 @@
-import type { HastElement, HastNode, HastRoot } from "@agentcms/client";
+import type { HastElement, HastNode, HastRoot } from "@content-software/client";
 
 export type {
   HastComment,
@@ -7,7 +7,7 @@ export type {
   HastProperties,
   HastRoot,
   HastText,
-} from "@agentcms/client";
+} from "@content-software/client";
 
 export function hastChildren(node: HastNode): HastNode[] {
   return "children" in node ? node.children : [];

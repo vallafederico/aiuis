@@ -13,7 +13,7 @@
       "binding": "DB",
       "database_name": "aiuis-cms-db",
       "database_id": "f8882adb-7cc5-4cdf-87cd-114a154baee9",
-      "migrations_dir": "node_modules/@agentcms/cms/migrations"
+      "migrations_dir": "node_modules/@content-software/cms/migrations"
     }
   ],
   "r2_buckets": [

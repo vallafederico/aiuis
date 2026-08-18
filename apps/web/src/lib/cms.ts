@@ -6,7 +6,7 @@ import {
   createCmsClient,
   type CmsFetcher,
   type CmsClient,
-} from "@agentcms/client";
+} from "@content-software/client";
 import { getRequestEvent } from "solid-js/web";
 
 export type {
@@ -22,8 +22,8 @@ export type {
   SearchResponse,
   TaxonomyResponse,
   TaxonomyTerm,
-} from "@agentcms/client";
-export { createCmsClient, CmsClientError } from "@agentcms/client";
+} from "@content-software/client";
+export { createCmsClient, CmsClientError } from "@content-software/client";
 
 const CMS_BASE =
   (typeof process !== "undefined" && process.env.CMS_API_URL) ||

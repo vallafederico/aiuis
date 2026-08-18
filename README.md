@@ -18,7 +18,7 @@ pnpm optimise   # images → webp/avif, fonts → woff2
 | Path | What |
 |------|------|
 | `apps/web` | solid start app |
-| `apps/cms` | aiuis instance of the CMS worker (wrangler + secrets). Source lives in the sibling `content-agent` repo (`@agentcms/cms`) — [readme](apps/cms/README.md) |
+| `apps/cms` | aiuis instance of the CMS worker (wrangler + secrets). Source lives in the sibling `content.software` repo (local folder `content-agent`) (`@content-software/cms`) — [readme](apps/cms/README.md) |
 | `packages/content` | mdx CMS — collections, frontmatter schemas, rendering ([docs](packages/content/docs.md)) |
 | `packages/router` | `@acme/router` — page transitions |
 | `packages/tailwind`, `packages/config` | shared theme + config |
